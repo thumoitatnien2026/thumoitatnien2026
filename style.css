@@ -1,0 +1,373 @@
+* {
+  box-sizing: border-box;
+  font-family: "Times New Roman", serif;
+}
+
+body {
+  margin: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,215,0,0.05),
+      rgba(255,215,0,0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    radial-gradient(circle at top, #b80000, #6a0000);
+  overflow-x: hidden;
+  color: #FFF8E1;
+}
+
+/* ================= PHONG BÌ ================= */
+#envelope {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(145deg, #b00000, #800000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.env-center {
+  padding: 30px 50px;
+  background: #FFD700;
+  color: #800000;
+  font-size: 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255,215,0,.7);
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ================= THƯ ================= */
+/* Code MỚI cho .invite-card */
+.invite-card {
+  max-width: 1000px;
+  margin: 80px auto;
+
+  /* --- PHẦN BACKGROUND MỚI --- */
+  /* Tạo hiệu ứng nền đỏ loang màu vàng kim nhẹ */
+  background: linear-gradient(
+    125deg,
+    #960000, /* Đỏ đậm */
+    #b30000, /* Đỏ tươi hơn */
+    #d91a1a, /* Đỏ sáng pha chút cam */
+    #b30000,
+    #960000
+  );
+  /* Phóng to background để tạo hiệu ứng chuyển động mượt */
+  background-size: 400% 400%;
+  /* Áp dụng animation chuyển màu chậm */
+  animation: tetShimmer 15s ease infinite;
+  /* Thêm một chút vân giấy mờ (tùy chọn, nếu muốn cảm giác cổ điển hơn) */
+  /* background-image: linear-gradient(...) , url('path-to-paper-texture.png'); background-blend-mode: overlay; */
+  /* --------------------------- */
+
+  border: 6px double #FFD700;
+  padding: 45px;
+  /* Tăng độ đổ bóng màu vàng để làm nổi bật thiệp trên nền tối */
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.3), 0 0 20px rgba(0,0,0,.8);
+  position: relative;
+  overflow: hidden;
+}
+/* ================= HEADER ================= */
+.header {
+  text-align: center;
+  border-bottom: 2px solid #FFD700;
+  padding-bottom: 20px;
+}
+
+.header h1 {
+  color: #FFD700;
+  font-size: 40px;
+  margin: 0;
+  text-shadow: 0 2px 6px rgba(0,0,0,.5);
+}
+
+.header h2 {
+  margin: 12px 0;
+  letter-spacing: 4px;
+  color: #FFE066;
+}
+
+.year {
+  font-size: 22px;
+  font-weight: bold;
+  color: #FFF1A8;
+}
+
+/* ================= BODY ================= */
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 35px;
+}
+
+/* KHỐI CHỮ BÊN TRÁI */
+.left {
+  background: rgba(0,0,0,0.18);
+  padding: 22px;
+  border-radius: 12px;
+}
+
+.left .text {
+  line-height: 1.9;
+  font-size: 18px;
+  color: #FFF8E1;
+}
+
+.info {
+  margin-top: 15px;
+}
+
+.info b {
+  color: #FFD700;
+}
+
+.sign {
+  margin-top: 30px;
+  font-style: italic;
+  color: #FFE9A3;
+}
+
+/* ================= CHƯƠNG TRÌNH ================= */
+.right h3 {
+  color: #FFD700;
+  border-bottom: 1px solid #FFD700;
+  padding-bottom: 6px;
+  margin-bottom: 15px;
+}
+
+.right ul {
+  list-style: none;
+  padding: 0;
+}
+
+.right li {
+  margin: 14px 0;
+  font-size: 18px;
+  color: #FFFFFF;
+}
+
+.right span {
+  color: #FFC107;
+  font-weight: bold;
+}
+
+/* ================= ẢNH ================= */
+.photo-row {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.photo-row img {
+  width: 210px;
+  height: 135px;
+  object-fit: cover;
+  border: 3px solid #FFD700;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,.5);
+}
+
+/* ================= PHÁO HOA ================= */
+#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ================= DECOR ================= */
+.decor {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* ĐÈN LỒNG */
+.lantern {
+  font-size: 70px;
+  animation: swing 3s ease-in-out infinite alternate;
+}
+.left-top { left: 40px; top: 30px; }
+.right-top { right: 40px; top: 30px; }
+
+/* BÁNH CHƯNG */
+.banh {
+  font-size: 60px;
+}
+.left-bottom { left: 40px; bottom: 40px; }
+.right-bottom { right: 40px; bottom: 40px; }
+
+/* NGỰA */
+.horse {
+  font-size: 120px;
+  left: -20px;
+  top: 45%;
+  opacity: 0.25;
+}
+
+/* BÓNG ĐÁ */
+.ball {
+  font-size: 90px;
+  right: -10px;
+  top: 50%;
+  opacity: 0.25;
+  animation: spin 8s linear infinite;
+}
+
+/* HOA MAI */
+.petals span {
+  position: absolute;
+  font-size: 28px;
+  animation: fall 8s linear infinite;
+}
+.petals span:nth-child(1){ left:10%; animation-delay:0s;}
+.petals span:nth-child(2){ left:30%; animation-delay:2s;}
+.petals span:nth-child(3){ left:50%; animation-delay:4s;}
+.petals span:nth-child(4){ left:70%; animation-delay:1s;}
+.petals span:nth-child(5){ left:90%; animation-delay:3s;}
+
+/* ================= ANIMATION ================= */
+@keyframes swing {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fall {
+  from { top:-10%; opacity:0; }
+  to { top:110%; opacity:1; }
+}
+/* ================= ANIMATION MỚI ================= */
+/* Hiệu ứng nền chuyển động lấp lánh không khí Tết */
+@keyframes tetShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+/* ==============================================
+   RESPONSIVE MOBILE (BẢN ĐẸP ĐÃ CHỈNH SỬA)
+   ============================================== */
+@media screen and (max-width: 768px) {
+  /* 1. Khung thiệp: Tăng không gian, giảm gò bó */
+  .invite-card {
+    margin: 15px 10px;
+    padding: 30px 20px; /* Tăng padding để nội dung dễ thở hơn */
+    width: auto;
+    border-width: 3px;
+    /* Giảm kích thước background để vân chạy mịn hơn trên mobile */
+    background-size: 200% 200%; 
+  }
+
+  /* 2. Tiêu đề: Căn chỉnh lại cho gọn */
+  .header h1 {
+    font-size: 24px; 
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .header h2 {
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+  }
+  .year {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  /* 3. Bố cục nội dung: Bỏ hộp đen, làm liền mạch */
+  .body {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 15px;
+  }
+
+  /* Tinh chỉnh phần Lời mời (Bên trái cũ) */
+  .left {
+    background: none; /* QUAN TRỌNG: Bỏ nền đen để thoáng mắt */
+    padding: 0;
+    text-align: center; /* Canh giữa cho trang trọng */
+  }
+  
+  .left .text {
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: justify; /* Canh đều 2 bên đoạn văn */
+    text-align-last: center; /* Dòng cuối canh giữa */
+    margin-bottom: 15px;
+  }
+
+  /* Tinh chỉnh phần Chương trình (Bên phải cũ) */
+  .right {
+    background: rgba(0,0,0,0.1); /* Thêm nền nhẹ cho phần lịch trình nổi bật */
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px dashed #FFD700; /* Viền nét đứt tạo điểm nhấn */
+  }
+  
+  .right h3 {
+    text-align: center;
+    margin-top: 0;
+    font-size: 18px;
+  }
+  
+  .right ul {
+    padding-left: 5px;
+  }
+  
+  .right li {
+    font-size: 15px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between; /* Đẩy giờ sang trái, nội dung sang phải */
+  }
+
+  /* 4. Ảnh: Xếp 2 ảnh 1 hàng (2x2) nhìn rõ hơn hẳn */
+  .photo-row {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .photo-row img {
+    /* 48% để chừa khoảng trống gap, ảnh sẽ to gấp đôi lúc nãy */
+    width: 48%; 
+    height: 120px; /* Chiều cao cố định */
+    margin-bottom: 5px;
+  }
+
+  /* 5. Decor: Giấu bớt hoặc thu nhỏ tối đa */
+  .lantern { font-size: 35px; }
+  .left-top { left: 5px; top: 5px; }
+  .right-top { right: 5px; top: 5px; }
+  
+  .horse, .ball {
+    opacity: 0.1; /* Mờ hẳn đi làm nền chìm */
+    z-index: 0;
+  }
+  
+  /* Phong bì */
+  .env-center {
+    width: 90%;
+    font-size: 16px;
+  }
+}
